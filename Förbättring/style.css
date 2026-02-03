@@ -1,0 +1,160 @@
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8fafc;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 0;
+    border-radius: 0.75rem;
+    color: #64748b;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.nav-text {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 4px;
+    letter-spacing: -0.02em;
+}
+
+.nav-item:hover {
+    background-color: #1e293b;
+    color: white;
+}
+
+.nav-item.active {
+    color: white;
+}
+
+.app-card {
+    background-color: white;
+    padding: 1.5rem 1rem;
+    border-radius: 1.25rem;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.2s ease-in-out;
+    text-decoration: none;
+}
+
+.app-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    border-color: #3b82f6;
+}
+
+.app-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+    font-size: 1.5rem;
+}
+
+.app-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.schedule-container {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.week-badge {
+    background: #f1f5f9;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.day-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.day-header {
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    padding: 6px;
+    border-bottom: 2px solid;
+    margin-bottom: 4px;
+}
+
+
+.lesson {
+    padding: 10px;
+    border-radius: 0.75rem;
+    border-left: 4px solid;
+    transition: transform 0.1s;
+}
+
+.lesson:hover {
+    transform: scale(1.05);
+}
+
+.lesson-time {
+    display: block;
+    font-size: 10px;
+    font-weight: 800;
+    opacity: 10;
+}
+
+.lesson-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 1px 0;
+}
+
+.lesson-room {
+    display: block;
+    font-size: 10px;
+    opacity: 0.7;
+}
+
+.lunch-break {
+    font-size: 10px;
+    text-align: center;
+    color: #94a3b8;
+    background: #f8fafc;
+    padding: 4px;
+    border-radius: 6px;
+    border: 1px dashed #e2e8f0;
+}
+
+
+.lesson-fysik { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+.lesson-svenska { background: #fff7ed; border-color: #f97316; color: #9a3412; }
+.lesson-matte { background: #f0fdf4; border-color: #22c55e; color: #166534; }
+.lesson-kemi { background: #faf5ff; border-color: #a855f7; color: #6b21a8; }
+.lesson-webb { background: #ecfeff; border-color: #06b6d4; color: #155e75; }
+.lesson-prog { background: #eff6ff; border-color: #3b82f6; color: #1e40af; }
+.lesson-engelska { background: #fdf2f8; border-color: #ec4899; color: #9d174d; }
+.lesson-ekonomi { background: #f7fee7; border-color: #84cc16; color: #3f6212; }
+.lesson-misc { background: #f8fafc; border-color: #64748b; color: #334155; }
+
+.hidden { display: none; }
+
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }

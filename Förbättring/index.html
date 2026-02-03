@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borås Stad - Elevportal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Fix för att bilderna i dashboarden ska sitta snyggt */
+        .app-icon img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+        }
+        
+        /* Säkerställ att innehållet inte hamnar bakom mobilmenyn */
+        @media (max-width: 767px) {
+            body { padding-bottom: 70px; }
+        }
+    </style>
+</head>
+<body class="flex min-h-screen text-gray-800 bg-gray-50">
+
+    <aside class="w-20 bg-slate-900 text-white hidden md:flex flex-col flex-shrink-0 transition-all duration-300">
+        <div class="p-4 flex justify-center">
+            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-900/50">B</div>
+        </div>
+        
+        <nav class="flex-1 px-2 mt-4 space-y-4">
+            <a href="#" onclick="showView('dashboard')" id="nav-dashboard" class="nav-item active flex flex-col items-center p-2 rounded-lg">
+                <span class="text-xl">🏠</span>
+                <span class="text-[10px] mt-1">Hem</span>
+            </a>
+            <a href="https://start.unikum.net/" target="_blank" class="nav-item text-gray-400 flex flex-col items-center p-2 rounded-lg">
+                <span class="text-xl">🔔</span>
+                <span class="text-[10px] mt-1">Notis</span>
+            </a>
+            <a href="#" onclick="showView('schema')" id="nav-schema" class="nav-item flex flex-col items-center p-2 rounded-lg">
+                <span class="text-xl">📅</span>
+                <span class="text-[10px] mt-1">Schema</span>
+            </a>
+        </nav>
+
+        <div class="p-2 border-t border-slate-800 text-center pb-6">
+            <span class="text-[9px] text-gray-500 block mb-1 uppercase">Oliver</span>
+            <a href="#" class="text-red-400 text-[10px] hover:underline font-bold">UT</a>
+        </div>
+    </aside>
+
+    <div class="fixed bottom-0 left-0 right-0 bg-slate-900 text-white flex justify-around items-center p-3 z-50 md:hidden border-t border-slate-800">
+        <button onclick="showView('dashboard')" class="flex flex-col items-center space-y-1">
+            <span class="text-2xl">🏠</span>
+            <span class="text-[10px]">Hem</span>
+        </button>
+        <a href="https://start.unikum.net/" target="_blank" class="flex flex-col items-center space-y-1 text-gray-400">
+            <span class="text-2xl">🔔</span>
+            <span class="text-[10px]">Notis</span>
+        </a>
+        <button onclick="showView('schema')" class="flex flex-col items-center space-y-1">
+            <span class="text-2xl">📅</span>
+            <span class="text-[10px]">Schema</span>
+        </button>
+    </div>
+
+    <main class="flex-1 p-6 md:p-10 overflow-y-auto">
+        
+        <div id="dashboard-view">
+            <header class="mb-10">
+                <h2 class="text-3xl font-bold text-gray-800 tracking-tight">Välkommen, Oliver!</h2>
+                <p class="text-gray-500 text-lg">Här är dina verktyg för skoldagen.</p>
+            </header>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6">
+                <a href="https://start.unikum.net/" target="_blank" class="app-card">
+                    <div class="app-icon bg-blue-50 flex items-center justify-center">
+                        <img src="Unikum.png" alt="Unikum">
+                    </div>
+                    <span class="app-title">Unikum</span>
+                </a>
+                <a href="https://www.binogi.se/lms-login" target="_blank" class="app-card">
+                    <div class="app-icon bg-purple-50 flex items-center justify-center">
+                        <img src="Binogi.png" alt="Binogi">
+                    </div>
+                    <span class="app-title">Binogi</span>
+                </a>
+                <a href="https://classroom.google.com" target="_blank" class="app-card">
+                    <div class="app-icon bg-green-50 flex items-center justify-center">
+                        <img src="Classroom.jpg" alt="Classroom">
+                    </div>
+                    <span class="app-title text-center">Classroom</span>
+                </a>
+                <a href="https://web.skola24.se/" target="_blank" class="app-card">
+                    <div class="app-icon bg-orange-50 flex items-center justify-center">
+                        <img src="Skola24.png" alt="Skola24">
+                    </div>
+                    <span class="app-title">Skola24</span>
+                </a>
+                <a href="https://www.ilteducation.com/se/" target="_blank" class="app-card">
+                    <div class="app-icon bg-blue-100 flex items-center justify-center">
+                        <img src="ILTInlasningstjanst.png" alt="ILT Education">
+                    </div>
+                    <span class="app-title text-center">ILT Education</span>
+                </a>
+                <a href="https://selfservice.boras.se/" target="_blank" class="app-card">
+                    <div class="app-icon bg-gray-100 flex items-center justify-center">
+                        <img src="password.png" alt="Lösenord" style="width: 35px; height: 35px;">
+                    </div>
+                    <span class="app-title text-center">Lösenord</span>
+                </a>
+            </div>
+        </div>
+
+        <div id="schema-view" class="hidden">
+            <header class="mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 tracking-tight">Mitt Schema</h2>
+                <p class="text-gray-500 text-lg">Lektioner och salar för veckan.</p>
+            </header>
+
+            <div class="schedule-container">
+                <div class="flex items-center justify-between mb-6 px-2">
+                    <h3 class="text-xl font-bold text-slate-700">Schema</h3>
+                    <span class="week-badge">Vecka 3</span>
+                </div>
+                
+                <div class="overflow-x-auto pb-2">
+                    <div class="grid grid-cols-5 min-w-[900px] gap-4">
+                        <div class="day-col">
+                            <div class="day-header text-amber-500 border-amber-500">MÅN</div>
+                            <div class="lesson lesson-fysik">
+                                <span class="lesson-time">09:25-10:40</span><span class="lesson-name">Fysik 1a</span><span class="lesson-room italic">Sal 111</span>
+                            </div>
+                            <div class="lesson lesson-svenska">
+                                <span class="lesson-time">11:10-12:40</span><span class="lesson-name">Svenska 2</span><span class="lesson-room italic">Sal 543</span>
+                            </div>
+                            <div class="lunch-break">12:40 Lunch</div>
+                            <div class="lesson lesson-matte">
+                                <span class="lesson-time">13:10-14:10</span><span class="lesson-name">Matematik 3c</span><span class="lesson-room italic">Sal 531</span>
+                            </div>
+                            <div class="lesson lesson-misc">
+                                <span class="lesson-time">14:20-15:20</span><span class="lesson-name">Mentorstid</span><span class="lesson-room italic text-[10px]">Sal 544</span>
+                            </div>
+                        </div>
+
+                        <div class="day-col">
+                            <div class="day-header text-cyan-500 border-cyan-500">TIS</div>
+                            <div class="lesson lesson-webb"><span class="lesson-time">08:00-09:30</span><span class="lesson-name">Webbutveckling 1</span><span class="lesson-room italic text-[10px]">Sal 521</span></div>
+                            <div class="lesson lesson-fysik"><span class="lesson-time">09:40-11:10</span><span class="lesson-name">Fysik 1a</span><span class="lesson-room italic text-[10px]">Sal 117</span></div>
+                            <div class="lesson lesson-matte"><span class="lesson-time">11:25-12:25</span><span class="lesson-name">Matematik 3c</span><span class="lesson-room italic text-[10px]">Sal 611</span></div>
+                            <div class="lunch-break">12:30 Lunch</div>
+                            <div class="lesson lesson-kemi"><span class="lesson-time">13:15-14:25</span><span class="lesson-name">Kemi 1</span><span class="lesson-room italic text-[10px]">Sal 223</span></div>
+                            <div class="lesson lesson-prog"><span class="lesson-time">14:40-15:55</span><span class="lesson-name">Programmering 1</span><span class="lesson-room italic text-[10px]">Sal 544</span></div>
+                        </div>
+
+                        <div class="day-col">
+                            <div class="day-header text-indigo-500 border-indigo-500">ONS</div>
+                            <div class="lesson lesson-misc"><span class="lesson-time">08:00-10:00</span><span class="lesson-name">Resurstid</span></div>
+                            <div class="lesson lesson-svenska"><span class="lesson-time">10:10-11:35</span><span class="lesson-name">Svenska 2</span><span class="lesson-room italic text-[10px]">Sal 543</span></div>
+                            <div class="lesson lesson-kemi"><span class="lesson-time">11:45-12:45</span><span class="lesson-name">Kemi 1</span><span class="lesson-room italic text-[10px]">Sal 221</span></div>
+                            <div class="lunch-break">12:45 Lunch</div>
+                            <div class="lesson lesson-webb"><span class="lesson-time">13:35-14:35</span><span class="lesson-name">Webbutveckling 1</span><span class="lesson-room italic text-[10px]">Sal 521</span></div>
+							<div class="lesson lesson-fysik"><span class="lesson-time"> 15:00-15:55</span><span class="lesson-name">Fysik</span><span class="lesson-room italic text -[10px]"> sal 111</span></div>
+                        </div>
+
+                        <div class="day-col">
+                            <div class="day-header text-blue-500 border-blue-500">TOR</div>
+                            <div class="lesson lesson-prog"><span class="lesson-time">09:10-10:35</span><span class="lesson-name">Programmering 1</span><span class="lesson-room italic text-[10px]">Sal 544</span></div>
+                            <div class="lesson lesson-fysik"><span class="lesson-time">10:45-12:05</span><span class="lesson-name">Fysik 1a</span><span class="lesson-room italic text-[10px]">Sal 113</span></div>
+                            <div class="lunch-break">12:05 Lunch</div>
+                            <div class="lesson lesson-engelska"><span class="lesson-time">12:35-13:55</span><span class="lesson-name">Engelska 6</span><span class="lesson-room italic text-[10px]">Sal 534</span></div>
+                            <div class="lesson lesson-ekonomi"><span class="lesson-time">14:05-15:30</span><span class="lesson-name">F-Ekonomi 1</span><span class="lesson-room italic text-[10px]">Sal 504</span></div>
+                        </div>
+
+                        <div class="day-col">
+                            <div class="day-header text-pink-500 border-pink-500">FRE</div>
+                            <div class="lesson lesson-kemi"><span class="lesson-time">08:00-09:30</span><span class="lesson-name">Kemi 1</span><span class="lesson-room italic text-[10px]">Sal 221</span></div>
+                            <div class="lesson lesson-engelska"><span class="lesson-time">09:45-11:25</span><span class="lesson-name">Engelska 6</span><span class="lesson-room italic text-[10px]">Sal 504</span></div>
+                            <div class="lunch-break">11:25 Lunch</div>
+                            <div class="lesson lesson-matte"><span class="lesson-time">11:55-12:50</span><span class="lesson-name">Matematik 3c</span><span class="lesson-room italic text-[10px]">Sal 521</span></div>
+                            <div class="lesson lesson-ekonomi"><span class="lesson-time">13:00-14:15</span><span class="lesson-name">F-Ekonomi 1</span><span class="lesson-room italic text-[10px]">Sal 541</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function showView(viewName) {
+            const dashboard = document.getElementById('dashboard-view');
+            const schema = document.getElementById('schema-view');
+            
+            // Hantera visning av vyer
+            if (viewName === 'dashboard') {
+                dashboard.classList.remove('hidden');
+                schema.classList.add('hidden');
+            } else if (viewName === 'schema') {
+                dashboard.classList.add('hidden');
+                schema.classList.remove('hidden');
+            }
+            
+            // Scrolla till toppen när man byter vy (bra för mobilen)
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
